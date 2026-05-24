@@ -4,30 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Smart Energy Monitor{% endblock %}</title>
-    
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
     <!-- CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    
-    <!-- Chart.js for visualizations -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
-    
-    <!-- Font Awesome for icons -->
+
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+    <style>
+      /* Override Chart.js defaults for dark theme */
+      canvas { border-radius: 8px; }
+    </style>
 </head>
 <body>
-    <!-- Navigation Bar -->
+
+    <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="nav-brand">
+            <a href="/" class="nav-brand">
                 <i class="fas fa-bolt"></i>
-                <span>Smart Energy Monitor</span>
-            </div>
+                SmartEnergy<span style="color:var(--cyan)">ML</span>
+            </a>
             <ul class="nav-menu">
-                <li><a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
-                <li><a href="/dashboard" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a></li>
-                <li><a href="/predict" class="nav-link"><i class="fas fa-brain"></i> Predict</a></li>
-                <li><a href="/suggestions" class="nav-link"><i class="fas fa-lightbulb"></i> Tips</a></li>
-                <li><a href="/about" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="/"           class="nav-link {% if request.path == '/' %}active{% endif %}">
+                    <i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/dashboard"  class="nav-link {% if request.path == '/dashboard' %}active{% endif %}">
+                    <i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="/predict"    class="nav-link {% if request.path == '/predict' %}active{% endif %}">
+                    <i class="fas fa-brain"></i> Predict</a></li>
+                <li><a href="/suggestions" class="nav-link {% if request.path == '/suggestions' %}active{% endif %}">
+                    <i class="fas fa-lightbulb"></i> Tips</a></li>
+                <li><a href="/about"      class="nav-link {% if request.path == '/about' %}active{% endif %}">
+                    <i class="fas fa-info-circle"></i> About</a></li>
             </ul>
         </div>
     </nav>
@@ -40,13 +56,15 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; 2026 Smart Energy Consumption Analysis | Powered by Machine Learning</p>
-            <p>Last Updated: {{ data.last_updated if data else 'N/A' }}</p>
+            <p><i class="fas fa-bolt" style="color:var(--cyan);margin-right:6px"></i>Smart Energy Consumption Analysis &amp; Prediction</p>
+            <p>Powered by LSTM Neural Networks &nbsp;·&nbsp; Built with Python, Flask &amp; TensorFlow</p>
+            <p>&copy; {{ current_year }} SmartEnergyML. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Custom JavaScript -->
+    <!-- JavaScript -->
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     {% block scripts %}{% endblock %}
+
 </body>
 </html>

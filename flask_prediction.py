@@ -139,7 +139,7 @@ def predict(input_data):
         print(f"Current power: {current_power:.3f} kW")
         
         # UPDATED: Load new model format
-        model_path = 'data/processed/lstm_model_new.keras'
+        model_path = 'data/processed/lstm_model_fixed.keras'
         
         # Fallback to old model if new one doesn't exist
         if not os.path.exists(model_path):
@@ -254,12 +254,18 @@ def predict(input_data):
         
         # Inverse transform if target scaler exists
         if target_scaler is not None:
-            # IMPORTANT: Reshape before inverse transform (scaler expects 2D array)
             prediction = target_scaler.inverse_transform(prediction_scaled.reshape(-1, 1))
             predicted_power = float(prediction[0][0])
             print("✓ Prediction inverse-transformed")
         else:
             predicted_power = float(prediction_scaled[0][0])
+
+        # Clamp to physically valid range (scaler mismatch can give negatives)
+        if predicted_power < 0 or predicted_power > 20:
+            print(f"⚠ Prediction {predicted_power:.3f} kW out of valid range, using weighted average")
+            avg_24h = float(input_data['Global_active_power'].tail(24).mean())
+            predicted_power = round((current_power * 0.6) + (avg_24h * 0.4), 3)
+            print(f"✓ Corrected prediction: {predicted_power:.3f} kW")
         
         print(f"✓ Predicted power: {predicted_power:.3f} kW")
         
@@ -308,11 +314,44 @@ def predict(input_data):
             }
 
 
+def get_time_aware_window(df):
+    """Pick a historical window matching the current hour and day of week."""
+    from datetime import datetime
+    now = datetime.now()
+    now_hour = now.hour
+    now_dow = now.weekday()
+    WINDOW = 200
+
+    print(f"[Time-Aware] Current time: {now.strftime('%Y-%m-%d %H:%M')}")
+    print(f"[Time-Aware] Looking for : hour={now_hour}, dow={now_dow}")
+
+    if 'hour' in df.columns and 'dayofweek' in df.columns:
+        candidates = df[(df['hour'] == now_hour) & (df['dayofweek'] == now_dow)].index.tolist()
+        if candidates:
+            anchor = df.index.get_loc(candidates[-1])
+            start = max(0, anchor - WINDOW + 1)
+            window = df.iloc[start: anchor + 1]
+            print(f"[Time-Aware] ✓ Best match: window={len(window)} rows, anchor={df.index[anchor]}")
+            return window
+
+    if 'hour' in df.columns:
+        candidates = df[df['hour'] == now_hour].index.tolist()
+        if candidates:
+            anchor = df.index.get_loc(candidates[-1])
+            start = max(0, anchor - WINDOW + 1)
+            window = df.iloc[start: anchor + 1]
+            print(f"[Time-Aware] ~ Hour match: window={len(window)} rows")
+            return window
+
+    print("[Time-Aware] ! No match, using df.tail(200)")
+    return df.tail(WINDOW)
+
+
 def predict_simple(hours_ahead=1):
-    """Load data and make prediction"""
+    """Load data and make a time-aware prediction."""
     try:
         data_path = 'data/processed/data_features_engineered.csv'
-        
+
         if not os.path.exists(data_path):
             return {
                 'success': False,
@@ -322,19 +361,24 @@ def predict_simple(hours_ahead=1):
                 'change_percent': 0,
                 'error': f'Data file not found at {data_path}'
             }
-        
+
         print(f"Loading data from: {data_path}")
         df = pd.read_csv(data_path, index_col='Datetime', parse_dates=True)
         print(f"Data loaded: {df.shape}")
-        
-        # Use last 200 hours (enough for all lag features)
-        input_data = df.tail(200)
-        
-        # Make prediction
+
+        input_data = get_time_aware_window(df)
+        print(f"Input window: {len(input_data)} rows | {input_data.index[0]} → {input_data.index[-1]}")
+
         result = predict(input_data)
-        
+
+        from datetime import datetime
+        now = datetime.now()
+        result['predicted_for'] = now.strftime('%Y-%m-%d %H:%M')
+        result['context_hour'] = now.hour
+        result['context_day'] = now.strftime('%A')
+
         return result
-        
+
     except Exception as e:
         return {
             'success': False,

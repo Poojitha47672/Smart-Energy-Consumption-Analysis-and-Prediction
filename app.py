@@ -17,7 +17,7 @@ app = Flask(__name__)
 def load_dashboard_data():
     """Load dashboard data from JSON file"""
     try:
-        with open('C:/Users/battu/Documents/SmartEnergyML/dashboard_data.json', 'r') as f:
+        with open('dashboard_data.json', 'r') as f:
             return json.load(f)
     except FileNotFoundError:
         return {
@@ -31,7 +31,7 @@ def load_dashboard_data():
 def load_energy_data():
     """Load hourly energy data"""
     try:
-        df = pd.read_csv('C:/Users/battu/Documents/SmartEnergyML/data/processed/data_hourly.csv', index_col='Datetime', parse_dates=True)
+        df = pd.read_csv('data/processed/data_hourly.csv', index_col='Datetime', parse_dates=True)
         return df
     except FileNotFoundError:
         return None
