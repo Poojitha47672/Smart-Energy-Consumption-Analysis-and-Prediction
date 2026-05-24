@@ -3,10 +3,21 @@
 {% block title %}Home - Smart Energy Monitor{% endblock %}
 
 {% block content %}
+
+<!-- Hero -->
 <div class="hero-section">
     <div class="hero-content">
-        <h1><i class="fas fa-bolt"></i> Smart Energy Consumption Analysis</h1>
-        <p class="hero-subtitle">AI-Powered Energy Monitoring and Prediction System</p>
+        <div class="hero-eyebrow">
+            <span class="hero-dot"></span> AI-Powered Energy Intelligence
+        </div>
+        <h1>
+            Monitor. Predict.<br>
+            <span>Save Energy.</span>
+        </h1>
+        <p class="hero-subtitle">
+            Real-time household energy analytics with LSTM deep learning —
+            track every device, forecast next-hour consumption, and cut your electricity bill.
+        </p>
         <div class="hero-buttons">
             <a href="/dashboard" class="btn btn-primary">
                 <i class="fas fa-chart-line"></i> View Dashboard
@@ -15,15 +26,33 @@
                 <i class="fas fa-brain"></i> Predict Consumption
             </a>
         </div>
+        <div class="hero-stats-row">
+            <div class="hero-stat">
+                <span class="hs-val">2M+</span>
+                <span class="hs-label">Records Analysed</span>
+            </div>
+            <div class="hero-stat-div"></div>
+            <div class="hero-stat">
+                <span class="hs-val">95%</span>
+                <span class="hs-label">LSTM Accuracy</span>
+            </div>
+            <div class="hero-stat-div"></div>
+            <div class="hero-stat">
+                <span class="hs-val">3</span>
+                <span class="hs-label">Devices Tracked</span>
+            </div>
+        </div>
     </div>
 </div>
 
-<!-- Statistics Cards -->
+<!-- Main Content -->
 <div class="container">
+
+    <!-- Quick Stats -->
     <h2 class="section-title">Quick Statistics</h2>
     <div class="stats-grid">
         <div class="stat-card">
-            <div class="stat-icon" style="background: #3498db;">
+            <div class="stat-icon" style="background:var(--cyan);color:var(--navy);">
                 <i class="fas fa-plug"></i>
             </div>
             <div class="stat-content">
@@ -32,9 +61,8 @@
                 <p class="stat-label">Current average consumption</p>
             </div>
         </div>
-
         <div class="stat-card">
-            <div class="stat-icon" style="background: #e74c3c;">
+            <div class="stat-icon" style="background:#ff4d6d;color:white;">
                 <i class="fas fa-arrow-up"></i>
             </div>
             <div class="stat-content">
@@ -43,9 +71,8 @@
                 <p class="stat-label">Highest consumption time</p>
             </div>
         </div>
-
         <div class="stat-card">
-            <div class="stat-icon" style="background: #2ecc71;">
+            <div class="stat-icon" style="background:var(--green);color:var(--navy);">
                 <i class="fas fa-arrow-down"></i>
             </div>
             <div class="stat-content">
@@ -54,9 +81,8 @@
                 <p class="stat-label">Lowest consumption time</p>
             </div>
         </div>
-
         <div class="stat-card">
-            <div class="stat-icon" style="background: #f39c12;">
+            <div class="stat-icon" style="background:var(--warning);color:var(--navy);">
                 <i class="fas fa-chart-pie"></i>
             </div>
             <div class="stat-content">
@@ -67,27 +93,24 @@
         </div>
     </div>
 
-    <!-- Features Section -->
+    <!-- Features -->
     <h2 class="section-title">Features</h2>
     <div class="features-grid">
         <div class="feature-card">
             <i class="fas fa-chart-line feature-icon"></i>
             <h3>Real-time Monitoring</h3>
-            <p>Track your energy consumption in real-time with hourly, daily, and monthly views.</p>
+            <p>Track energy consumption with hourly, daily, and monthly views.</p>
         </div>
-
         <div class="feature-card">
             <i class="fas fa-brain feature-icon"></i>
             <h3>AI Predictions</h3>
             <p>LSTM neural network predicts future energy consumption with high accuracy.</p>
         </div>
-
         <div class="feature-card">
             <i class="fas fa-lightbulb feature-icon"></i>
             <h3>Smart Suggestions</h3>
-            <p>Get personalized energy-saving tips based on your consumption patterns.</p>
+            <p>Personalized energy-saving tips based on your consumption patterns.</p>
         </div>
-
         <div class="feature-card">
             <i class="fas fa-mobile-alt feature-icon"></i>
             <h3>Device-Level Insights</h3>
@@ -95,19 +118,16 @@
         </div>
     </div>
 
-    <!-- Device Statistics -->
+    <!-- Device Distribution -->
     <h2 class="section-title">Device Energy Distribution</h2>
     <div class="device-stats">
         {% for device_name, device_data in data.device_stats.items() %}
         <div class="device-card">
             <div class="device-header">
                 <h3>
-                    {% if device_name == 'Kitchen' %}
-                        <i class="fas fa-utensils"></i>
-                    {% elif device_name == 'Laundry' %}
-                        <i class="fas fa-tshirt"></i>
-                    {% elif device_name == 'HVAC' %}
-                        <i class="fas fa-wind"></i>
+                    {% if device_name == 'Kitchen' %}<i class="fas fa-utensils"></i>
+                    {% elif device_name == 'Laundry' %}<i class="fas fa-tshirt"></i>
+                    {% elif device_name == 'HVAC' %}<i class="fas fa-wind"></i>
                     {% endif %}
                     {{ device_name }}
                 </h3>
@@ -129,13 +149,82 @@
         {% endfor %}
     </div>
 
-    <!-- Call to Action -->
+    <!-- CTA -->
     <div class="cta-section">
-        <h2>Ready to Optimize Your Energy Usage?</h2>
-        <p>Explore detailed analytics and get personalized recommendations</p>
+        <h2>Ready to Optimise Your Energy Usage?</h2>
+        <p>Explore detailed analytics and get personalised recommendations</p>
         <a href="/suggestions" class="btn btn-primary btn-large">
             <i class="fas fa-lightbulb"></i> View Energy Saving Tips
         </a>
     </div>
 </div>
+
+<style>
+/* ── Hero extras ── */
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 28px;
+    font-family: 'Outfit', sans-serif;
+}
+.hero-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: blink 2s ease infinite;
+}
+@keyframes blink {
+    0%,100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+}
+
+.hero-section h1 {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: clamp(2.4rem, 6vw, 4rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    color: var(--white) !important;
+    margin-bottom: 1.25rem !important;
+}
+.hero-section h1 span { color: var(--cyan); }
+
+.hero-stats-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hs-val {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--cyan);
+    line-height: 1;
+}
+.hs-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+}
+.hero-stat-div {
+    width: 1px; height: 40px;
+    background: rgba(0,229,255,0.2);
+}
+</style>
 {% endblock %}
